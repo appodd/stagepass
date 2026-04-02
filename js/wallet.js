@@ -56,19 +56,18 @@ async function switchToSepolia() {
   try {
     await window.ethereum.request({
       method: 'wallet_switchEthereumChain',
-      params: [{ chainId: '0xaa36a7' }],  // 11155111 in hex
+      params: [{ chainId: '0x2105' }],  // 8453 Base mainnet in hex
     });
   } catch (err) {
     if (err.code === 4902) {
-      // Chain not added yet — add it
       await window.ethereum.request({
         method: 'wallet_addEthereumChain',
         params: [{
-          chainId: '0xaa36a7',
-          chainName: 'Sepolia Testnet',
-          nativeCurrency: { name: 'Sepolia ETH', symbol: 'ETH', decimals: 18 },
-          rpcUrls: ['https://rpc.sepolia.org'],
-          blockExplorerUrls: ['https://sepolia.etherscan.io'],
+          chainId: '0x2105',
+          chainName: 'Base',
+          nativeCurrency: { name: 'Ethereum', symbol: 'ETH', decimals: 18 },
+          rpcUrls: ['https://mainnet.base.org'],
+          blockExplorerUrls: ['https://basescan.org'],
         }],
       });
     } else {

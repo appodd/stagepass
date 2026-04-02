@@ -14,13 +14,13 @@
 //  CONTRACT ADDRESSES — UPDATE AFTER DEPLOYING ON THIRDWEB
 // ============================================================
 const CONFIG = {
-  CHAIN_ID:      11155111,          // Sepolia testnet
-  CHAIN_NAME:    'Sepolia Testnet',
-  CHAIN_RPC:     'https://rpc.sepolia.org',
-  CHAIN_EXPLORER:'https://sepolia.etherscan.io',
+  CHAIN_ID:      8453,              // Base mainnet
+  CHAIN_NAME:    'Base',
+  CHAIN_RPC:     'https://mainnet.base.org',
+  CHAIN_EXPLORER:'https://basescan.org',
 
   // Deployed contract addresses:
-  TOKEN_ADDRESS: '0x3BbF44DbDee8060e3b4abB7373689aA9C79316be',  // STK token
+  TOKEN_ADDRESS: '0xd5137c157a31dc0ddc930876609e456678009b3f',  // STK token (Base mainnet)
   NFT_ADDRESS:   '0x0000000000000000000000000000000000000000',  // NFT tickets
 
   TOKEN_SYMBOL:  'STK',
