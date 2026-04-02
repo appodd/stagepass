@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StagePass — Web3 NFT Ticketing Platform</title>
+  <meta name="description" content="Buy, own, and trade concert tickets as NFTs. Powered by blockchain technology and StageToken (STK)." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    <div class="logo-icon">🎫</div>
+    <span>Stage<span class="gradient-text">Pass</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#events" class="active">Events</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li id="my-tickets-nav" class="hidden"><a href="#my-tickets">My Tickets</a></li>
+    <li><a href="#stagetoken">Token</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <span style="font-size:0.75rem;color:var(--text2);display:flex;align-items:center;gap:5px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></span>
+      Sepolia
+    </span>
+    <button id="wallet-btn" class="btn btn-outline btn-sm" onclick="onConnectWallet()">
+      🔗 Connect Wallet
+    </button>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <!-- Grid pattern -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.04" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="white" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Powered by Thirdweb &amp; Ethereum
+    </div>
+
+    <h1 class="hero-title">
+      The Future of<br />
+      <span class="gradient-text">Concert Tickets</span><br />
+      Is On-Chain
+    </h1>
+
+    <p class="hero-subtitle">
+      Buy NFT tickets, earn StageToken rewards, and truly own your concert experience.
+      No middlemen. No fakes. Just blockchain.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#events" class="btn btn-primary btn-lg">
+        🎫 Browse Events
+      </a>
+      <a href="#how" class="btn btn-outline btn-lg">
+        Learn How It Works
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <span class="stat-val gradient-text" data-target="47" data-suffix="">47</span>
+        <span class="stat-lbl">Live Events</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-item">
+        <span class="stat-val gradient-text-blue" data-target="12847" data-suffix="">12,847</span>
+        <span class="stat-lbl">NFTs Minted</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-item">
+        <span class="stat-val" style="color:var(--green)" data-target="3291" data-suffix="">3,291</span>
+        <span class="stat-lbl">Token Holders</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-item">
+        <span class="stat-val" style="color:var(--pink)" data-target="0" data-suffix="">$0</span>
+        <span class="stat-lbl">Middleman Fees</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TICKER
+     ============================================================ -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker-track"><!-- filled by JS --></div>
+</div>
+
+
+<!-- ============================================================
+     STATS BANNER
+     ============================================================ -->
+<div id="stats-banner">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="val gradient-text" data-target="47">47</span>
+      <span class="lbl">Active Events</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-card">
+      <span class="val gradient-text-blue" data-target="12847">12,847</span>
+      <span class="lbl">NFTs Minted</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-card">
+      <span class="val" style="color:var(--green)" data-target="3291">3,291</span>
+      <span class="lbl">Wallet Holders</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-card">
+      <span class="val" style="color:var(--pink)">5.0M</span>
+      <span class="lbl">STK in Circulation</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-card">
+      <span class="val gradient-text" data-target="142">142</span>
+      <span class="lbl">24h Volume (ETH)</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     EVENTS
+     ============================================================ -->
+<section id="events" class="section">
+  <div class="section-header">
+    <p class="section-tag">On-Chain Ticketing</p>
+    <h2 class="section-title">Upcoming <span class="gradient-text">Events</span></h2>
+    <p class="section-sub">Every ticket is a unique NFT. Resell, gift, or keep as a collectible.</p>
+  </div>
+
+  <div id="events-grid" class="events-grid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section id="how" class="section">
+  <div class="section-header">
+    <p class="section-tag">Web3 Powered</p>
+    <h2 class="section-title">How <span class="gradient-text">StagePass</span> Works</h2>
+    <p class="section-sub">Decentralized ticketing in 4 simple steps — no account needed, just a wallet.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <p class="step-num">Step 01</p>
+      <div class="step-icon">🦊</div>
+      <h3 class="step-title">Connect Wallet</h3>
+      <p class="step-desc">Connect your MetaMask or any Web3 wallet. Your wallet is your identity — no username or password required.</p>
+    </div>
+
+    <div class="step-card">
+      <p class="step-num">Step 02</p>
+      <div class="step-icon">🎫</div>
+      <h3 class="step-title">Buy NFT Ticket</h3>
+      <p class="step-desc">Pay with ETH or StageToken (STK). Your ticket is immediately minted as an ERC-721 NFT to your wallet.</p>
+    </div>
+
+    <div class="step-card">
+      <p class="step-num">Step 03</p>
+      <div class="step-icon">✅</div>
+      <h3 class="step-title">Attend &amp; Verify</h3>
+      <p class="step-desc">Show your NFT at the gate. Staff verify ownership on-chain in seconds — zero fraud, zero fakes possible.</p>
+    </div>
+
+    <div class="step-card">
+      <p class="step-num">Step 04</p>
+      <div class="step-icon">💎</div>
+      <h3 class="step-title">Earn Rewards</h3>
+      <p class="step-desc">Attending events earns you StageToken (STK). Spend STK on future tickets, merch, or hold for governance.</p>
+    </div>
+  </div>
+
+  <!-- Web3 Advantages -->
+  <div style="max-width:900px;margin:56px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <div style="padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+      <div style="font-size:1.6rem;margin-bottom:12px">🚫</div>
+      <h4 style="margin-bottom:8px;font-size:1rem">No Scalping</h4>
+      <p style="font-size:0.84rem;color:var(--text2)">Smart contracts enforce price caps on secondary sales. Bots can't buy hundreds of tickets instantly.</p>
+    </div>
+    <div style="padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+      <div style="font-size:1.6rem;margin-bottom:12px">🔒</div>
+      <h4 style="margin-bottom:8px;font-size:1rem">Fraud-Proof</h4>
+      <p style="font-size:0.84rem;color:var(--text2)">Every NFT has a unique on-chain ID. Counterfeit tickets are cryptographically impossible.</p>
+    </div>
+    <div style="padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+      <div style="font-size:1.6rem;margin-bottom:12px">💸</div>
+      <h4 style="margin-bottom:8px;font-size:1rem">Artist Revenue Share</h4>
+      <p style="font-size:0.84rem;color:var(--text2)">Smart contracts auto-send 5% of every resale to the original artist. Forever, automatically.</p>
+    </div>
+    <div style="padding:20px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+      <div style="font-size:1.6rem;margin-bottom:12px">🌐</div>
+      <h4 style="margin-bottom:8px;font-size:1rem">Global &amp; Permissionless</h4>
+      <p style="font-size:0.84rem;color:var(--text2)">Anyone, anywhere can buy or sell tickets. No regional restrictions or payment processing delays.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     MY TICKETS  (hidden until wallet connected)
+     ============================================================ -->
+<section id="my-tickets" class="section hidden">
+  <div class="section-header">
+    <p class="section-tag">Your Collection</p>
+    <h2 class="section-title">My <span class="gradient-text">NFT Tickets</span></h2>
+    <p class="section-sub">All your tickets live in your wallet — no account, no platform lock-in.</p>
+  </div>
+  <div id="tickets-container">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STAGETOKEN
+     ============================================================ -->
+<section id="stagetoken" class="section">
+  <div class="section-header">
+    <p class="section-tag">Platform Token</p>
+    <h2 class="section-title"><span class="gradient-text">StageToken</span> (STK)</h2>
+    <p class="section-sub">The native utility token powering the StagePass ecosystem.</p>
+  </div>
+
+  <div class="token-layout">
+    <!-- Left: Token Info -->
+    <div class="token-info">
+      <div class="token-logo">🎵</div>
+      <h2>StageToken <span style="color:var(--text2);font-size:1.4rem">(STK)</span></h2>
+      <p>
+        STK is the ERC-20 utility token of the StagePass platform, deployed via
+        <strong style="color:var(--purple2)">Thirdweb</strong> on Ethereum.
+        Use it to buy tickets at a discount, vote on platform governance,
+        and earn rewards for attending events.
+      </p>
+
+      <div class="token-details">
+        <div class="token-detail-item">
+          <div class="td-label">Token Standard</div>
+          <div class="td-val">ERC-20</div>
+        </div>
+        <div class="token-detail-item">
+          <div class="td-label">Network</div>
+          <div class="td-val" style="color:var(--green)">Sepolia</div>
+        </div>
+        <div class="token-detail-item">
+          <div class="td-label">Total Supply</div>
+          <div class="td-val">10,000,000 STK</div>
+        </div>
+        <div class="token-detail-item">
+          <div class="td-label">Token Price</div>
+          <div class="td-val gradient-text">$0.12 USD</div>
+        </div>
+        <div class="token-detail-item">
+          <div class="td-label">Decimals</div>
+          <div class="td-val">18</div>
+        </div>
+        <div class="token-detail-item">
+          <div class="td-label">Circulating</div>
+          <div class="td-val">5,000,000 STK</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="onAddToken()">
+          🦊 Add to MetaMask
+        </button>
+        <a href="https://sepolia.etherscan.io/token/0x0000000000000000000000000000000000000000"
+           target="_blank" class="btn btn-outline">
+          View on Etherscan ↗
+        </a>
+      </div>
+
+      <!-- Thirdweb Banner -->
+      <div class="thirdweb-banner">
+        <div class="tw-logo">tw</div>
+        <div class="tw-text">
+          <div class="tw-title">Deployed via Thirdweb</div>
+          <div class="tw-sub">Smart contract deployed and managed using the Thirdweb dashboard and SDK.</div>
+          <div style="margin-top:8px">
+            <span class="tw-contract" id="token-contract-addr">
+              Contract: 0x0000...0000 (Sepolia)
+            </span>
+          </div>
+        </div>
+        <a href="https://thirdweb.com" target="_blank" class="btn btn-outline btn-sm">
+          thirdweb.com ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Token Panel -->
+    <div class="token-panel">
+      <p class="token-panel-title">Your STK Balance</p>
+
+      <div class="balance-display">
+        <p class="bal-label">Available Balance</p>
+        <div class="bal-val" id="token-balance">—</div>
+        <p class="bal-usd" id="token-balance-usd">Connect wallet to view</p>
+      </div>
+
+      <div class="token-actions">
+        <button class="btn btn-primary" onclick="onConnectWallet()" id="token-connect-btn">
+          🔗 Connect Wallet
+        </button>
+        <button class="btn btn-ghost" onclick="refreshBalances()">
+          ⟳ Refresh
+        </button>
+      </div>
+
+      <div class="earn-ways">
+        <p class="earn-ways-title">How to Earn STK</p>
+        <div class="earn-way">
+          <span class="ew-icon">🎫</span>
+          <span class="ew-label">Buy a ticket</span>
+          <span class="ew-reward">+50 STK</span>
+        </div>
+        <div class="earn-way">
+          <span class="ew-icon">✅</span>
+          <span class="ew-label">Attend event (check-in)</span>
+          <span class="ew-reward">+100 STK</span>
+        </div>
+        <div class="earn-way">
+          <span class="ew-icon">🔁</span>
+          <span class="ew-label">Resell NFT ticket</span>
+          <span class="ew-reward">+25 STK</span>
+        </div>
+        <div class="earn-way">
+          <span class="ew-icon">👥</span>
+          <span class="ew-label">Refer a friend</span>
+          <span class="ew-reward">+200 STK</span>
+        </div>
+        <div class="earn-way">
+          <span class="ew-icon">🗳️</span>
+          <span class="ew-label">Participate in DAO vote</span>
+          <span class="ew-reward">+30 STK</span>
+        </div>
+      </div>
+
+      <!-- Token Uses -->
+      <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:20px">
+        <p style="font-size:0.78rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px">How to Spend STK</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="padding:5px 12px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);border-radius:100px;font-size:0.78rem;color:var(--purple2)">🎫 Ticket Discounts</span>
+          <span style="padding:5px 12px;background:rgba(236,72,153,0.1);border:1px solid rgba(236,72,153,0.2);border-radius:100px;font-size:0.78rem;color:var(--pink)">🗳️ DAO Governance</span>
+          <span style="padding:5px 12px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);border-radius:100px;font-size:0.78rem;color:var(--blue)">🎁 Exclusive Merch</span>
+          <span style="padding:5px 12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);border-radius:100px;font-size:0.78rem;color:var(--green)">🌟 VIP Upgrades</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">
+        <div style="width:32px;height:32px;background:linear-gradient(135deg,var(--purple),var(--pink));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px">🎫</div>
+        Stage<span class="gradient-text">Pass</span>
+      </div>
+      <p>The decentralized concert ticketing platform. Own your tickets as NFTs, earn rewards, and never worry about fakes or scalpers again.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Twitter">𝕏</a>
+        <a class="social-link" href="#" title="Discord">💬</a>
+        <a class="social-link" href="#" title="GitHub">⌨</a>
+        <a class="social-link" href="#" title="Telegram">✈</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#events">Browse Events</a></li>
+        <li><a href="#my-tickets">My Tickets</a></li>
+        <li><a href="#stagetoken">StageToken</a></li>
+        <li><a href="#">Marketplace</a></li>
+        <li><a href="#">DAO Governance</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Developers</h4>
+      <ul>
+        <li><a href="https://thirdweb.com" target="_blank">Thirdweb SDK</a></li>
+        <li><a href="https://docs.ethers.io" target="_blank">ethers.js</a></li>
+        <li><a href="https://sepolia.etherscan.io" target="_blank">Sepolia Explorer</a></li>
+        <li><a href="#">Smart Contracts</a></li>
+        <li><a href="#">API Docs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">NFT License</a></li>
+        <li><a href="#">Risk Disclosure</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 StagePass. Built for FITE7413 · HKU</span>
+    <div class="network-badge">
+      <span class="dot"></span>
+      Sepolia Testnet Live
+    </div>
+    <span>Powered by <strong style="color:var(--purple2)">Thirdweb</strong> &amp; <strong>ethers.js</strong></span>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     BUY TICKET MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="buy-modal">
+  <div class="modal" id="modal-content">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div class="toast-container" id="toast-container"></div>
+
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<!-- ethers.js v5 from CDN -->
+<script src="https://cdn.ethers.io/lib/ethers-5.7.umd.min.js" type="application/javascript"></script>
+
+<!-- Our modules -->
+<script src="js/contract.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
