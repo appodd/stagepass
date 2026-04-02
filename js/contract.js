@@ -19,8 +19,8 @@ const CONFIG = {
   CHAIN_RPC:     'https://rpc.sepolia.org',
   CHAIN_EXPLORER:'https://sepolia.etherscan.io',
 
-  // Paste your deployed contract addresses here:
-  TOKEN_ADDRESS: '0x0000000000000000000000000000000000000000',  // STK token
+  // Deployed contract addresses:
+  TOKEN_ADDRESS: '0x3BbF44DbDee8060e3b4abB7373689aA9C79316be',  // STK token
   NFT_ADDRESS:   '0x0000000000000000000000000000000000000000',  // NFT tickets
 
   TOKEN_SYMBOL:  'STK',
